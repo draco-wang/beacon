@@ -38,6 +38,7 @@ const props = withDefaults(
   defineProps<{
     open?: boolean
     placement?: 'bottom' | 'top' | 'right' | 'left'
+    align?: 'start' | 'center' | 'end'
     zIndex?: number
     /** 为 true 时，点击触发器与面板之外会 emit('outside')（下拉类组件用）。 */
     closeOnOutside?: boolean
@@ -47,6 +48,7 @@ const props = withDefaults(
   {
     open: false,
     placement: 'bottom',
+    align: 'start',
     zIndex: 2000,
     closeOnOutside: false,
     closable: false,
@@ -87,17 +89,33 @@ function updatePosition() {
   let top = 0
   let left = 0
   if (props.placement === 'right') {
-    top = r.top
+    top = props.align === 'center'
+      ? r.top + (r.height - ph) / 2
+      : props.align === 'end'
+        ? r.bottom - ph
+        : r.top
     left = r.right + gap
   } else if (props.placement === 'left') {
-    top = r.top
+    top = props.align === 'center'
+      ? r.top + (r.height - ph) / 2
+      : props.align === 'end'
+        ? r.bottom - ph
+        : r.top
     left = r.left - pw - gap
   } else if (props.placement === 'top') {
     top = r.top - ph - gap
-    left = r.left
+    left = props.align === 'center'
+      ? r.left + (r.width - pw) / 2
+      : props.align === 'end'
+        ? r.right - pw
+        : r.left
   } else {
     top = r.bottom + gap
-    left = r.left
+    left = props.align === 'center'
+      ? r.left + (r.width - pw) / 2
+      : props.align === 'end'
+        ? r.right - pw
+        : r.left
   }
 
   // 兜底：不超出视口（避免贴边被裁）
@@ -115,7 +133,7 @@ async function reposition() {
 }
 
 watch(
-  () => [props.open, props.placement],
+  () => [props.open, props.placement, props.align],
   () => {
     if (props.open) void reposition()
   },
@@ -139,8 +157,7 @@ defineExpose({ reposition })
 
 <style scoped>
 .pop-trigger {
-  display: inline-block;
-  width: 100%;
+  display: contents;
 }
 
 .pop-panel {

@@ -1,69 +1,74 @@
 <template>
   <div class="sms-login-panel">
-    <h2 class="sms-login-title">{{ props.title }}</h2>
-    <div v-if="props.referralCode" class="sms-login-referral">
-      好友邀请你加入
-    </div>
-    <form class="sms-login-form" @submit.prevent="handleLogin">
-      <label class="sms-login-field">
-        <span class="sms-login-field-label">手机号</span>
-        <input
-          class="sms-login-input"
-          :value="phone"
-          type="tel"
-          inputmode="numeric"
-          name="username"
-          maxlength="11"
-          autocomplete="tel"
-          placeholder="请输入手机号"
-          :disabled="countdown > 0"
-          @input="handlePhoneInput"
-        />
-      </label>
-
-      <div class="sms-login-field">
-        <span class="sms-login-field-label">验证码</span>
-        <div class="sms-login-code-row">
-          <input
-            id="sms-login-code"
-            class="sms-login-input sms-login-code-input"
-            :value="code"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            name="code"
-            maxlength="6"
-            autocomplete="one-time-code"
-            placeholder="请输入 6 位验证码"
-            :disabled="loading"
-            @input="handleCodeInput"
-            @keydown="handleCodeKeydown"
-          />
-          <label
-            for="sms-login-code"
-            class="sms-login-send-code"
-            :class="{ 'sms-login-send-code-disabled': sending || countdown > 0 || !validPhone }"
-            :aria-disabled="sending || countdown > 0 || !validPhone"
-            @click="handleSendCode"
-          >
-            {{ countdown > 0 ? `${countdown}s` : sending ? '发送中…' : '发送验证码' }}
-          </label>
-        </div>
+    <div class="sms-login-main">
+      <h2 class="sms-login-title">{{ props.title }}</h2>
+      <div v-if="props.referralCode" class="sms-login-referral">
+        好友邀请你加入
       </div>
+      <form class="sms-login-form" @submit.prevent="handleLogin">
+        <label class="sms-login-field">
+          <span class="sms-login-field-label">手机号</span>
+          <input
+            class="sms-login-input"
+            :value="phone"
+            type="tel"
+            inputmode="numeric"
+            name="username"
+            maxlength="11"
+            autocomplete="tel"
+            placeholder="请输入手机号"
+            :disabled="countdown > 0"
+            @input="handlePhoneInput"
+          />
+        </label>
 
-      <button
-        type="submit"
-        class="sms-login-submit"
-        :disabled="loading"
-      >
-        {{ loading ? '登录中…' : '登录' }}
-      </button>
+        <div class="sms-login-field">
+          <span class="sms-login-field-label">验证码</span>
+          <div class="sms-login-code-row">
+            <input
+              id="sms-login-code"
+              class="sms-login-input sms-login-code-input"
+              :value="code"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              name="code"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="请输入 6 位验证码"
+              :disabled="loading"
+              @input="handleCodeInput"
+              @keydown="handleCodeKeydown"
+            />
+            <label
+              for="sms-login-code"
+              class="sms-login-send-code"
+              :class="{ 'sms-login-send-code-disabled': sending || countdown > 0 || !validPhone }"
+              :aria-disabled="sending || countdown > 0 || !validPhone"
+              @click="handleSendCode"
+            >
+              {{ countdown > 0 ? `${countdown}s` : sending ? '发送中…' : '发送验证码' }}
+            </label>
+          </div>
+        </div>
 
-      <p class="sms-login-agreement">
-        {{ props.agreementPrefix }}
-        <a :href="props.agreementHref">{{ props.agreementText }}</a>
-      </p>
-    </form>
+        <button
+          type="submit"
+          class="sms-login-submit"
+          :disabled="loading"
+        >
+          {{ loading ? '登录中…' : '登录' }}
+        </button>
+
+        <p class="sms-login-agreement">
+          {{ props.agreementPrefix }}
+          <a :href="props.agreementHref">{{ props.agreementText }}</a>
+        </p>
+      </form>
+    </div>
+    <div v-if="$slots.footer" class="sms-login-footer">
+      <slot name="footer" />
+    </div>
   </div>
 </template>
 
@@ -201,10 +206,26 @@ onBeforeUnmount(clearCountdown)
 
 <style scoped>
 .sms-login-panel {
+  display: flex;
+  height: 100%;
   width: 100%;
   max-width: 350px;
+  flex-direction: column;
   --ws-color-surface: #f3f4f6;
   --ws-color-text: #222;
+}
+
+.sms-login-main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sms-login-footer {
+  flex-shrink: 0;
+  padding-top: 16px;
 }
 
 .sms-login-title {
