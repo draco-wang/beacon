@@ -190,40 +190,6 @@ effect.value?.stop()
 - `play()`：立即播放，不受日期限制。
 - `playIfHoliday()`：仅在元旦或春节放假期间播放。
 
-## 表格
-
-`Table.vue` 使用原生 `<table>`，提供常显的纵向、横向滚动条。表格内容通过
-`columns`、`header`、`body` 三个插槽接入；按住鼠标中键上下拖动时，纵向滚动表格。
-开启 `resizable` 后，可拖动表头右缘调整列宽。
-
-```vue
-<Table :min-width="1200" table-class="table-fixed border-collapse text-sm" resizable>
-  <template #columns>
-    <col style="width: 200px" />
-  </template>
-  <template #header>
-    <tr>
-      <th>标题</th>
-    </tr>
-  </template>
-  <template #body>
-    <tr>
-      <td>内容</td>
-    </tr>
-  </template>
-</Table>
-```
-
-- `minWidth: number | string`：表格最小宽度，数字按像素处理，默认 `100%`。
-- `minColumnWidth: number`：拖拽调整时允许的最小列宽，默认 `48`。
-- `stickyHeader: boolean`：纵向滚动时是否固定表头，默认 `true`。
-- `headerBackground: string`：吸顶表头的背景色，默认 `#fff`。
-- `resizable: boolean`：是否允许拖动表头右缘调整列宽，默认 `false`。
-- `tableClass: string`：追加到原生 `<table>` 的类名。
-- `viewportClass: string`：追加到滚动区域的类名。
-- `column-resize`：列宽变化时触发，参数为 `{ index, key, width }`。
-- `scrollTo(options)`：滚动到指定位置。
-
 ## 响应式布局
 
 `ResponsiveLayout.vue` 通过自身容器宽度和 `desktopMobileThreshold` 控制布局模式：

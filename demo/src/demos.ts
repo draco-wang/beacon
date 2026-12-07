@@ -11,7 +11,6 @@ import PopoverDemo from './PopoverDemo.vue'
 import ToastDemo from './ToastDemo.vue'
 import AlertDemo from './AlertDemo.vue'
 import PaginationDemo from './PaginationDemo.vue'
-import TableDemo from './TableDemo.vue'
 import HolidayEffectDemo from './HolidayEffectDemo.vue'
 import ResponsiveLayoutDemo from './ResponsiveLayoutDemo.vue'
 import SmsLoginPanelDemo from './SmsLoginPanelDemo.vue'
@@ -35,7 +34,6 @@ export const demos: ComponentDemo[] = [
   { id: 'Toast', label: '轻提示', component: ToastDemo },
   { id: 'Alert', label: '警告', component: AlertDemo },
   { id: 'Pagination', label: '分页', component: PaginationDemo },
-  { id: 'Table', label: '表格', component: TableDemo },
   { id: 'HolidayEffect', label: '节日特效', component: HolidayEffectDemo },
   { id: 'ResponsiveLayout', label: '响应式布局', component: ResponsiveLayoutDemo },
   { id: 'SmsLoginPanel', label: '短信登录面板', component: SmsLoginPanelDemo },
