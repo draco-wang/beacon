@@ -38,7 +38,6 @@ const props = withDefaults(
   defineProps<{
     open?: boolean
     placement?: 'bottom' | 'top' | 'right' | 'left'
-    align?: 'start' | 'center' | 'end'
     zIndex?: number
     /** 为 true 时，点击触发器与面板之外会 emit('outside')（下拉类组件用）。 */
     closeOnOutside?: boolean
@@ -48,7 +47,6 @@ const props = withDefaults(
   {
     open: false,
     placement: 'bottom',
-    align: 'start',
     zIndex: 2000,
     closeOnOutside: false,
     closable: false,
@@ -89,33 +87,17 @@ function updatePosition() {
   let top = 0
   let left = 0
   if (props.placement === 'right') {
-    top = props.align === 'center'
-      ? r.top + (r.height - ph) / 2
-      : props.align === 'end'
-        ? r.bottom - ph
-        : r.top
+    top = r.top + (r.height - ph) / 2
     left = r.right + gap
   } else if (props.placement === 'left') {
-    top = props.align === 'center'
-      ? r.top + (r.height - ph) / 2
-      : props.align === 'end'
-        ? r.bottom - ph
-        : r.top
+    top = r.top + (r.height - ph) / 2
     left = r.left - pw - gap
   } else if (props.placement === 'top') {
     top = r.top - ph - gap
-    left = props.align === 'center'
-      ? r.left + (r.width - pw) / 2
-      : props.align === 'end'
-        ? r.right - pw
-        : r.left
+    left = r.left + (r.width - pw) / 2
   } else {
     top = r.bottom + gap
-    left = props.align === 'center'
-      ? r.left + (r.width - pw) / 2
-      : props.align === 'end'
-        ? r.right - pw
-        : r.left
+    left = r.left + (r.width - pw) / 2
   }
 
   // 兜底：不超出视口（避免贴边被裁）
@@ -133,7 +115,7 @@ async function reposition() {
 }
 
 watch(
-  () => [props.open, props.placement, props.align],
+  () => [props.open, props.placement],
   () => {
     if (props.open) void reposition()
   },
@@ -166,8 +148,8 @@ defineExpose({ reposition })
 
 .pop-close {
   position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
+  top: -0.125rem;
+  right: -0.125rem;
   z-index: 1;
   display: inline-flex;
   width: 1.75rem;
@@ -178,12 +160,11 @@ defineExpose({ reposition })
   padding: 0;
   border-radius: 9999px;
   background: transparent;
-  color: var(--ws-color-text-muted, #64748b);
+  color: #222;
   cursor: pointer;
 }
 
-.pop-close:hover {
-  background: var(--ws-color-surface-muted, #f1f5f9);
-  color: var(--ws-color-text, #0f172a);
+.pop-close svg {
+  stroke-width: 2.5;
 }
 </style>
