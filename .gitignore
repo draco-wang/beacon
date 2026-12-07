@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# 依赖（本目录只提供源码，依赖由各宿主工程提供）
+node_modules/
+
+# 日志
+*.log

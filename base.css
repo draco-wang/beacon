@@ -1,0 +1,245 @@
+/*
+ * beacon 通用初始化样式（与具体产品无关）：
+ * 元素重置、整页锁滚动、表单控件重置、--ws-* 设计 token、焦点框策略、
+ * 禁止页面缩放、Safari 点击交互收敛。
+ * 各产品在自己的共享目录里提供 Tailwind 入口/主题，并最后引入本文件：
+ *   import './index.css'
+ *   import '@beacon/base.css'
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app,
+#root {
+  height: 100%;
+}
+
+@media (max-width: 750px) {
+  html,
+  body,
+  #app,
+  #root {
+    height: 100dvh;
+  }
+}
+
+html,
+body {
+  /* 整页锁死：不允许滚动；overscroll 一并关闭，避免橡皮筋/连锁滚动 */
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app,
+#root {
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 表单控件的全局边框重置（覆盖浏览器默认的 inset 边框） */
+input,
+select,
+textarea {
+  border-width: 0;
+  border-style: solid;
+  border-color: #e2e8f0;
+  font: inherit;
+}
+
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/*
+ * 设计 token（阶段 2 起组件逐步改为引用这些变量；现阶段仅定义，不改变视觉）。
+ * 命名统一 --ws-*，避免与宿主自身主题变量冲突。
+ */
+:root {
+  --vh: 1vh;
+  --mobile-header-h: 60px;
+
+  --ws-color-primary: #2563eb;
+  --ws-color-primary-hover: #1d4ed8;
+  --ws-color-danger: #ef4444;
+  --ws-color-success: #16a34a;
+  --ws-color-warning: #d97706;
+  --ws-color-info: #2563eb;
+  --ws-color-text: #0f172a;
+  --ws-color-text-muted: #64748b;
+  --ws-color-text-placeholder: #94a3b8;
+  --ws-color-border: #e2e8f0;
+  --ws-color-surface: #ffffff;
+  --ws-color-surface-muted: #f1f5f9;
+
+  --ws-radius-sm: 6px;
+  --ws-radius-md: 8px;
+  --ws-radius-lg: 12px;
+  --ws-radius-full: 9999px;
+
+  /* 层级：普通浮层 < 模态框 < 弹出层选择器 < 全局通知/对话框 */
+  --ws-z-overlay: 1000;
+  --ws-z-modal: 1200;
+  --ws-z-popover: 2000;
+  --ws-z-notice: 4000;
+
+  --ws-duration-fast: 150ms;
+  --ws-duration-normal: 200ms;
+}
+
+/* 扩展 token：覆盖共享组件里出现的其余固定色值（阶段 2 逐步替换） */
+:root {
+  --ws-color-primary-soft: #bfdbfe;
+  --ws-color-danger-hover: #dc2626;
+  --ws-color-text-secondary: #334155;
+  --ws-color-text-subtle: #475569;
+  --ws-color-text-inverse: #ffffff;
+  --ws-color-indigo: #4f46e5;
+  --ws-color-overlay: rgba(0, 0, 0, 0.4);
+  --ws-color-switch-off: rgba(0, 0, 0, 0.2);
+  --ws-notice-success: rgba(5, 150, 105, 0.95);
+  --ws-notice-info: rgba(37, 99, 235, 0.95);
+  --ws-notice-warning: rgba(245, 158, 11, 0.95);
+  --ws-notice-error: rgba(220, 38, 38, 0.95);
+  --ws-shadow-color: rgba(0, 0, 0, 0.1);
+  --ws-shadow-popover-color: rgba(15, 35, 56, 0.18);
+}
+
+/* 鼠标点击不显示浏览器默认焦点框；键盘导航（focus-visible）仍保留 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 禁止页面缩放：双指缩放、双击缩放、Ctrl/⌘+滚轮缩放 */
+html,
+body {
+  touch-action: pan-x pan-y;
+  -ms-touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+/* iOS/Safari 点击交互：去掉点击高亮与按压缩放造成的“按钮抖动” */
+button,
+a,
+[role='button'],
+input,
+select,
+textarea,
+label {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  transform: none;
+}
+
+button:active,
+a:active,
+[role='button']:active {
+  transform: none;
+}
+
+/* 清除浏览器自动填充造成的淡蓝/淡黄底色，保留组件自身的背景与文字色 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ws-color-text, #0f172a);
+  -webkit-box-shadow: 0 0 0 1000px var(--ws-color-surface, #fff) inset;
+  box-shadow: 0 0 0 1000px var(--ws-color-surface, #fff) inset;
+  caret-color: var(--ws-color-text, #0f172a);
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+input:autofill,
+select:autofill,
+textarea:autofill {
+  -webkit-text-fill-color: var(--ws-color-text, #0f172a);
+  box-shadow: 0 0 0 1000px var(--ws-color-surface, #fff) inset;
+  caret-color: var(--ws-color-text, #0f172a);
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+.ws-force-repaint {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+:root,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  appearance: none;
+  background: transparent;
+}

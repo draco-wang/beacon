@@ -1,0 +1,138 @@
+/*
+ * beacon 通用初始化样式（与具体产品无关）：
+ * 元素重置、整页锁滚动、表单控件重置、--ws-* 设计 token、焦点框策略。
+ * 各产品在自己的共享目录里提供 Tailwind 入口/主题，并最后引入本文件。
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app,
+#root {
+  height: 100%;
+}
+
+html,
+body {
+  /* 整页锁死：不允许滚动；overscroll 一并关闭，避免橡皮筋/连锁滚动 */
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app,
+#root {
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 表单控件的全局边框重置（覆盖浏览器默认的 inset 边框） */
+input,
+select,
+textarea {
+  border-width: 0;
+  border-style: solid;
+  border-color: #e2e8f0;
+  font: inherit;
+}
+
+/*
+ * 设计 token（阶段 2 起组件逐步改为引用这些变量；现阶段仅定义，不改变视觉）。
+ * 命名统一 --ws-*，避免与宿主自身主题变量冲突。
+ */
+:root {
+  --ws-color-primary: #2563eb;
+  --ws-color-primary-hover: #1d4ed8;
+  --ws-color-danger: #ef4444;
+  --ws-color-success: #16a34a;
+  --ws-color-warning: #d97706;
+  --ws-color-info: #2563eb;
+  --ws-color-text: #0f172a;
+  --ws-color-text-muted: #64748b;
+  --ws-color-text-placeholder: #94a3b8;
+  --ws-color-border: #e2e8f0;
+  --ws-color-surface: #ffffff;
+  --ws-color-surface-muted: #f1f5f9;
+
+  --ws-radius-sm: 6px;
+  --ws-radius-md: 8px;
+  --ws-radius-lg: 12px;
+  --ws-radius-full: 9999px;
+
+  /* 层级：普通浮层 < 模态框 < 弹出层选择器 < 全局通知/对话框 */
+  --ws-z-overlay: 1000;
+  --ws-z-modal: 1200;
+  --ws-z-popover: 2000;
+  --ws-z-notice: 4000;
+
+  --ws-duration-fast: 150ms;
+  --ws-duration-normal: 200ms;
+}
+
+/* 扩展 token：覆盖共享组件里出现的其余固定色值（阶段 2 逐步替换） */
+:root {
+  --ws-color-primary-soft: #bfdbfe;
+  --ws-color-danger-hover: #dc2626;
+  --ws-color-text-secondary: #334155;
+  --ws-color-text-subtle: #475569;
+  --ws-color-text-inverse: #ffffff;
+  --ws-color-indigo: #4f46e5;
+  --ws-color-overlay: rgba(0, 0, 0, 0.4);
+  --ws-color-switch-off: rgba(0, 0, 0, 0.2);
+  --ws-notice-success: rgba(5, 150, 105, 0.95);
+  --ws-notice-info: rgba(37, 99, 235, 0.95);
+  --ws-notice-warning: rgba(245, 158, 11, 0.95);
+  --ws-notice-error: rgba(220, 38, 38, 0.95);
+  --ws-shadow-color: rgba(0, 0, 0, 0.1);
+  --ws-shadow-popover-color: rgba(15, 35, 56, 0.18);
+}
+
+/* 鼠标点击不显示浏览器默认焦点框；键盘导航（focus-visible）仍保留 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
